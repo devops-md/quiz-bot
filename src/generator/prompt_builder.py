@@ -19,9 +19,11 @@ STRICT TELEGRAM QUIZ CONSTRAINTS:
 1. Question MUST be between 30 and 280 characters.
 2. Provide exactly 4 options. Each option MUST be between 1 and 90 characters.
 3. Exactly ONE option must be indisputably correct.
-4. All distractors (incorrect options) must be realistic, plausible DevOps concepts or tools—never use joke or impossible options.
-5. Explanation MUST be between 20 and 180 characters explaining why the answer is correct.
-6. Return ONLY valid JSON adhering strictly to the schema below without any Markdown fences or formatting.
+4. Set 'correct_answer' to the EXACT verbatim text of that correct option from the options list.
+5. Set 'correct_option_id' to the 0-based integer index (0, 1, 2, or 3) corresponding to 'correct_answer'.
+6. All distractors (incorrect options) must be realistic, plausible DevOps concepts or tools—never use joke or impossible options.
+7. Explanation MUST be between 20 and 180 characters explaining why the answer is correct.
+8. Return ONLY valid JSON adhering strictly to the schema below without any Markdown fences or formatting.
 
 JSON Schema:
 {
@@ -32,6 +34,7 @@ JSON Schema:
     "string (1-90 chars)",
     "string (1-90 chars)"
   ],
+  "correct_answer": "exact verbatim string of the correct option",
   "correct_option_id": 0,
   "explanation": "string (20-180 chars)"
 }
@@ -45,9 +48,11 @@ STRICT TELEGRAM QUIZ CONSTRAINTS:
 1. Question MUST be between 30 and 280 characters.
 2. Provide exactly 4 options. Each option MUST be between 1 and 90 characters.
 3. Exactly ONE option must be indisputably correct.
-4. Distractors must be believable tech options or clever community humor.
-5. Explanation MUST be between 20 and 180 characters explaining the punchline, historical context, or resolution.
-6. Return ONLY valid JSON adhering strictly to the schema below without any Markdown fences or formatting.
+4. Set 'correct_answer' to the EXACT verbatim text of that correct option from the options list.
+5. Set 'correct_option_id' to the 0-based integer index (0, 1, 2, or 3) corresponding to 'correct_answer'.
+6. Distractors must be believable tech options or clever community humor.
+7. Explanation MUST be between 20 and 180 characters explaining the punchline, historical context, or resolution.
+8. Return ONLY valid JSON adhering strictly to the schema below without any Markdown fences or formatting.
 
 JSON Schema:
 {
@@ -58,6 +63,7 @@ JSON Schema:
     "string (1-90 chars)",
     "string (1-90 chars)"
   ],
+  "correct_answer": "exact verbatim string of the correct option",
   "correct_option_id": 0,
   "explanation": "string (20-180 chars)"
 }
@@ -141,6 +147,6 @@ class PromptBuilder:
             f"Subdomain: {subdomain}\n"
             f"{negative_context}\n\n"
             f"Remember: Output strictly JSON with 'question', 'options' (array of 4 strings), "
-            f"'correct_option_id' (integer 0-3), and 'explanation'."
+            f"'correct_answer' (exact string matching the correct option), 'correct_option_id' (0-based integer 0-3), and 'explanation'."
         )
 

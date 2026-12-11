@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Literal, Optional
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class Domain(BaseModel):
@@ -27,8 +27,15 @@ class GeneratedQuestion(BaseModel):
 
     question: str = Field(..., min_length=10)
     options: List[str]
-    correct_option_id: int = Field(..., ge=0, le=3)
+    correct_option_id: Optional[int] = Field(default=None, ge=0, le=4)
+    correct_answer: Optional[str] = None
     explanation: str = Field(..., min_length=5)
+
+    @model_validator(mode="after")
+    def validate_answer_present(self) -> "GeneratedQuestion":
+        if self.correct_option_id is None and not self.correct_answer:
+            raise ValueError("Either correct_answer or correct_option_id must be provided")
+        return self
 
     @field_validator("explanation", mode="before")
     @classmethod
